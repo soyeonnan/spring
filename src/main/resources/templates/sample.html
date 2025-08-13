@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="httrL//www.thyeleaf.org">
+<head>
+
+<th:block th:insert="~{fragment/common :: head('title작성')}"></th:block>
+
+</head>
+<body>
+<!-- insert는 불러오는거라 네브태그안에 네브가 생기는데 erplacr를 사용하면 네브 1개만 생김 -->
+	<nav th:replace="~{fragment/common :: header}"></nav>
+	
+	<!-- 실제 작업 할 영역 -->
+	
+	<div th:replace="~{fragment/common :: footer}"></div>
+	
+	<div th:insert="~{fragment/common :: scripts}"></div>
+</body>
+</html>
