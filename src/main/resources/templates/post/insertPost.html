@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="httrL//www.thyeleaf.org">
+<head>
+
+<th:block th:insert="~{fragment/common :: head('새로운 게시글 작성')}"></th:block>
+
+</head>
+<body>
+<!-- insert는 불러오는거라 네브태그안에 네브가 생기는데 replace를 사용하면 네브 1개만 생김 -->
+	<nav th:replace="~{fragment/common :: header}"></nav>
+	
+	<div class="container mt-3">
+    <form>
+      <div class="mb-3 mt-3">
+        <label for="title" class="form-label">Title:</label> <input
+          type="text" class="form-control" id="title"
+          placeholder="Enter title" name="title">
+      </div>
+      <div class="mb-3">
+        <label for="content" class="form-label">Content:</label>
+        <textarea class="form-control" id="content" rows="5"></textarea>
+      </div>
+      <button id="btn-insert" type="submit" class="btn btn-primary" >게시물 등록</button>
+    </form>
+  </div>
+	
+	<div th:replace="~{fragment/common :: footer}"></div>
+	
+	<div th:insert="~{fragment/common :: scripts}"></div>
+	<script src="/js/post.js"></script>
+</body>
+</html>

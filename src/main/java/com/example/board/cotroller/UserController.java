@@ -33,7 +33,7 @@ public class UserController {
 		return user.getUsername()+"회원가입 성공";
 	}
 	
-	// 회원 조회 ( 호원의 id를 받아서 정보를 보여주는 기능 )
+	// 회원 조회 ( 회원의 id를 받아서 정보를 보여주는 기능 )
 	@GetMapping("/user/{id}")
 	public User getUser(@PathVariable int id) {
 		
