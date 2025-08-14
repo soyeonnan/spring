@@ -1,8 +1,12 @@
 package com.example.board.service;
 
-import java.util.List;
+
+
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,8 +29,28 @@ public class PostService {
 	}
 	
 	@Transactional(readOnly = true) // (readOnly = true)-> 읽기 전용
-	public List<Post> getPostList(){ // 전체 게시글 목록을 꺼내와주는 메서드
-		return postRepository.findAll();
+	public Page<Post> getPostList(Pageable pageable){ // 전체 게시글 목록을 꺼내와주는 메서드
+		return postRepository.findAll(pageable);
 	}
+	
+	public Post getPost(int id) {
+		
+		Optional<Post> op = postRepository.findById(id); // 레파지토리에서 id를 찾음
+		
+		return op.get(); // get으로 꺼내옴
+	}
+	
+	@Transactional
+	public void updatePost(Post post) {
+		Post originPost = getPost(post.getId());
+		
+		originPost.setTitle( post.getTitle() );
+		originPost.setContent( post.getContent());
+		
+		postRepository.save(originPost);
+		
+	}
+	
+	
 	
 }

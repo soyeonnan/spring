@@ -10,7 +10,7 @@ public class WebConfig implements WebMvcConfigurer{ // 스프링 프로젝트 �
 	@Override
 	public void addInterceptors(InterceptorRegistry registry) {
 
-		registry.addInterceptor(new AuthInterceptor()).addPathPatterns("/"); //만들어 둔 인터셉터 클래스를 가져옴 -> 로그인 안 하면 인덱스페이지를 못 감(로그인 페이지에 삶)
+		registry.addInterceptor(new AuthInterceptor()).addPathPatterns("/","/post/**"); //만들어 둔 인터셉터 클래스를 가져옴 -> 로그인 안 하면 인덱스페이지를 못 감(로그인 페이지에 삶)
 	}
 	
 	

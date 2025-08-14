@@ -1,16 +1,23 @@
 package com.example.board.cotroller;
 
-import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort.Direction;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.example.board.domain.PageDTO;
 import com.example.board.domain.Post;
 import com.example.board.domain.ResponseDTO;
 import com.example.board.domain.User;
@@ -21,9 +28,15 @@ import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class PostController {
+	@Autowired
+    private final PostRepository postRepository;
 	
 	@Autowired
-	private PostService postService; // 객체 주입
+	private PostService postService;
+
+    PostController(PostRepository postRepository) {
+        this.postRepository = postRepository;
+    } // 객체 주입
 	
 	@GetMapping("/post/insert")
 	public String insert() {
@@ -45,12 +58,53 @@ public class PostController {
 	}
 	
 	@GetMapping("/")
-	public String index(Model model) {
-		List<Post> list = postService.getPostList();
+	public String index(Model model,@PageableDefault(size = 3, sort="id",direction = Direction.DESC, page = 0)  Pageable pageable) {
+		Page<Post> list = postService.getPostList(pageable);
 		
+		model.addAttribute("pageDTO", new PageDTO(list));
 		model.addAttribute("postList",list);
+		
+		//List<Post> l = list.getContent();  실제 데이터는 content에 있음
 		
 		return "index"; // 확장자가 알아서 지정해주기 때문에 파일명만 적어주면 됨(경로가 길어지면 경로적기)
 	}
 	
+	@GetMapping("/post/{id}")
+	public String Post(@PathVariable int id, Model model) {
+		
+		Post post = postService.getPost(id);
+		
+		model.addAttribute("post",post); // 모델에 키 벨류 적용
+		
+		return "post/getPost";
+		
+	}
+	
+	@GetMapping("post/update/{id}")
+	public String updatePost(@PathVariable int id, Model model) {
+		
+		Post post = postService.getPost(id);
+		
+		model.addAttribute("post",post);
+
+		return "post/updatePost" ;
+	}
+	
+	@PutMapping("/post")
+	@ResponseBody
+	public ResponseDTO<?> update(@RequestBody Post post){
+		
+		postService.updatePost(post);
+		
+		return new ResponseDTO<>(HttpStatus.OK.value(), post.getId()+"게시물 수정 완료");
+	}
+	
+	
+	@DeleteMapping("/post/{id}")
+	@ResponseBody
+	public ResponseDTO<?> delete(@PathVariable int id) {
+		postRepository.deleteById(id);
+		
+		return new ResponseDTO<>(HttpStatus.OK.value(),id+"번 게시글 삭제 완료");
+	}
 }

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="httrL//www.thyeleaf.org">
+<head>
+
+<th:block th:insert="~{fragment/common :: head('상세페이지')}"></th:block>
+
+</head>
+<body>
+<!-- insert는 불러오는거라 네브태그안에 네브가 생기는데 replace를 사용하면 네브 1개만 생김 -->
+	<nav th:replace="~{fragment/common :: header}"></nav>
+	
+	<div class="container border py-3 mt-3">
+	    <div >
+	      <h3 th:text="${post.title}">게시물 제목</h3>
+	    </div>
+	    <div>
+	      <p th:utext="${post.content}">게시물 내용</p>
+	    </div>
+	    <div>
+	      <p>포스트 번호 : <span th:text="${post.id}" class="id">1</span></p>
+	      <p>작성자 : <span th:text="${post.user.username}">xxxx</span></p>
+	    </div>
+	    <hr>
+	    <button class="btn btn-secondary" onclick="history.back()">돌아가기</button>
+	    <a th:href="@{|/post/update/${post.id}|}" class="btn btn-warning">수정하기</a>
+	    <button id="btn-delete" class="btn btn-danger">삭제하기</button>
+  	</div>
+	
+	<div th:replace="~{fragment/common :: footer}"></div>
+	
+	<div th:insert="~{fragment/common :: scripts}"></div>
+	<script src="/js/post.js"></script>
+</body>
+</html>
